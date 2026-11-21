@@ -24,7 +24,7 @@ Sound is part of it (all synthesised with Web Audio, no audio files), so turn it
 
 ## Projects featured
 
-- **[Chess Arena](https://chess-prabjeet.netlify.app)**: real-time multiplayer chess with server-side move validation, matchmaking and reconnection. Backend written in both Node.js and Go. ([code](https://github.com/jeet1703/Chess))
+- **[Chess Arena](https://chess.prabhjeetsingh.tech)**: real-time multiplayer chess with server-side move validation, matchmaking and reconnection. Backend written in both Node.js and Go. ([code](https://github.com/jeet1703/Chess))
 - **[SpeedyFix Auto Sales](https://speedyfixautosales.com/)** (freelance): an online shop for a UK car parts seller. React + TypeScript storefront on a Java 21 / Spring Boot API with PostgreSQL; reg-plate part fitment, eBay-style filters, an AI agent that helps shoppers find parts and track orders, PayPal, FedEx and other API integrations, and a Seller Hub admin.
 - **[WebVizion](https://webvizion.netlify.app)**: a Real User Monitoring backend in Java/Spring Boot microservices; batching and async processing cut network overhead by 80%. ([code](https://github.com/jeet1703/webvision))
 - **EquipControl**: a C++/Qt supervisory control app, built with CMake and tested with GoogleTest. ([code](https://github.com/jeet1703/EquipControl-))

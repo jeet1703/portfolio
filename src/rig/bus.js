@@ -9,6 +9,8 @@ export const rig = {
   // scroll steering: where the visitor wants to be. The page follows it, but never past the
   // wire's tip, so you can't outrun the cable. Driven by <Cable/>'s frame loop.
   wantY: null, steerY: 0,
+  wheelT: 0,                 // last wheel event (ms); the queued intent is trimmed once the wheel goes quiet
+  pad: false,                // the last wheel input looked like a trackpad: follow it closely
   // ask the page to go somewhere (wheel, nav, dock); it gets there as fast as the wire allows
   scrollTo(y) {
     const max = document.documentElement.scrollHeight - innerHeight;

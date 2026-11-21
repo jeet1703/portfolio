@@ -84,7 +84,7 @@ export default function Hero({ powered, onToggle, nudgeN, has3d }) {
     <section id="power" data-name="POWER">
       <div className="wrap hero">
         <div>
-          <div className="tag">01 · Power supply</div>
+          <div className="tag">Backend SDE · ex-Samsung &amp; DRDO · B.Tech CSE ’26</div>
           <h1>Prabhjeet<br />Singh. <span className="hl">I keep things running.</span></h1>
           <p className="sub">Software engineer. I build the backend nobody notices until it goes down, so I make sure it doesn't.</p>
           <div className="badges">

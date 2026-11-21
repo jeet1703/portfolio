@@ -99,9 +99,9 @@ export const PROJECTS = [
       'The backend is written twice, once in Node.js and once in Go.',
       'Reconnects automatically after a dropped connection, validates on both client and server, and shows clear game-over states.',
     ],
-    links: [['Play it live ↗', 'https://chess-prabjeet.netlify.app'], ['GitHub ↗', 'https://github.com/jeet1703/Chess']],
+    links: [['Play it live ↗', 'https://chess.prabhjeetsingh.tech'], ['GitHub ↗', 'https://github.com/jeet1703/Chess']],
     media: [
-      { title: 'Live site', src: '/media/chess.webm', poster: '/media/chess.jpg', type: 'video', href: 'https://chess-prabjeet.netlify.app' },
+      { title: 'Live site', src: '/media/chess.webm', poster: '/media/chess.jpg', type: 'video', href: 'https://chess.prabhjeetsingh.tech' },
       { title: 'Live match', scene: 'chess' }, { title: 'Matchmaking & reconnect', scene: 'match' },
     ],
   },

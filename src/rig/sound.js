@@ -5,7 +5,7 @@ const S = { ctx: null, enabled: true, master: null, noise: null, zip: null, hum:
 try { if (localStorage.getItem('pj-sound') === 'off') S.enabled = false; } catch { /* storage blocked */ }
 
 S.init = function () {
-  if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return true; }
+  if (this.ctx) { if (this.ctx.state === 'suspended' && !document.hidden) this.ctx.resume(); return true; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
   const c = this.ctx = new AC();
   this.master = c.createGain(); this.master.gain.value = this.enabled ? 0.7 : 0; this.master.connect(c.destination);
@@ -57,7 +57,7 @@ S.connect = function () { this.thunk(); this.tone({ freq: 660, dur: .18, gain: .
 // called every frame with how many px of cable were (un)spooled
 S.spool = function (v) {
   if (!this.zip) return; const t = this.ctx.currentTime; v = Math.abs(v);
-  this.zip.g.gain.setTargetAtTime(Math.min(.11, v * .006), t, .06);
+  this.zip.g.gain.setTargetAtTime(Math.min(.035, v * .0022), t, .06);
   this.zip.f.frequency.setTargetAtTime(700 + Math.min(2600, v * 55), t, .06);
 };
 
@@ -65,7 +65,7 @@ S.spool = function (v) {
 // the fan starts, gently wavers while running, and winds down when power goes off.
 S.humStart = function (quiet) {
   if (!this.ctx || this.hum) return; const c = this.ctx, t = c.currentTime;
-  const out = c.createGain(); out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.35, t + .8); out.connect(this.master);
+  const out = c.createGain(); out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.2, t + .8); out.connect(this.master);
   // mains hum: a 50 Hz sine with a softened 100 Hz buzz on top
   const o1 = c.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 100;
   const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 240;
@@ -96,5 +96,15 @@ S.setEnabled = function (on) {
   if (on) this.init();
   if (this.master) this.master.gain.setTargetAtTime(on ? .7 : 0, this.ctx.currentTime, .05);
 };
+
+// only make sound while this tab is the one being looked at: pause everything when it's hidden
+// (another tab, minimised window) and pick up again when the visitor comes back
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!S.ctx) return;
+    if (document.hidden) S.ctx.suspend();
+    else if (S.enabled) S.ctx.resume();
+  });
+}
 
 export default S;

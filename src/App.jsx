@@ -46,6 +46,14 @@ export default function App() {
     S.init(); S.tone({ freq: 220, type: 'square', dur: .08, gain: .04 }); S.tone({ freq: 180, type: 'square', dur: .1, gain: .04, when: .1 });
   }, []);
 
+  // trying to scroll while locked: the first two attempts nudge, the third switches the rig on for you
+  const tries = useRef(0);
+  const tryScroll = useCallback(() => {
+    if (rig.powered) return;
+    if (++tries.current >= 3) { tries.current = 0; togglePower(); return; }
+    nudgeT.current = 0; nudge();
+  }, [nudge, togglePower]);
+
   const go = useCallback(i => {
     i = Math.max(0, Math.min(SECTIONS.length - 1, i));
     if (isLocked() && i > 0) { nudge(); return; }
@@ -56,10 +64,13 @@ export default function App() {
   // for JS on every finger move, so it must not stay attached once the page is powered
   useEffect(() => {
     if (powered) return;
-    const onTouch = e => { e.preventDefault(); nudge(); };
+    let counted = false;
+    const onStart = () => { counted = false; };
+    const onTouch = e => { e.preventDefault(); if (!counted) { counted = true; tryScroll(); } };
+    addEventListener('touchstart', onStart, { passive: true });
     addEventListener('touchmove', onTouch, { passive: false });
-    return () => removeEventListener('touchmove', onTouch);
-  }, [powered, nudge]);
+    return () => { removeEventListener('touchstart', onStart); removeEventListener('touchmove', onTouch); };
+  }, [powered, tryScroll]);
 
   // the page stays locked until the visitor powers it on
   useEffect(() => {
@@ -73,12 +84,30 @@ export default function App() {
   useEffect(() => {
     const wake = () => { if (S.enabled) S.init(); };
     // wheel: slower steps; the page eases there and waits for the wire (see Cable)
+    // a "gesture" is a burst of wheel events; a gap of 350ms+ starts a new one (trackpad momentum
+    // keeps firing inside one burst, so a single swipe counts once)
+    let lastWheel = 0, burstLocked = false;
     const onWheel = e => {
-      if (isLocked()) { e.preventDefault(); if (e.deltaY > 0) nudge(); return; }
+      const now = performance.now(), fresh = now - lastWheel > 350; lastWheel = now;
+      if (isLocked()) {
+        e.preventDefault();
+        if (fresh) burstLocked = true;
+        if (fresh && e.deltaY > 0) tryScroll();
+        return;
+      }
+      // the swipe that switched the rig on shouldn't also fling the page away from the PSU
+      if (burstLocked && !fresh) { e.preventDefault(); return; }
+      burstLocked = false;
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault();
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-      rig.scrollTo((rig.wantY ?? scrollY) + dy * .45);
+      // mouse wheels send big round steps (100/120); trackpads send small, frequent ones
+      rig.pad = e.deltaMode === 0 && (Math.abs(dy) < 50 || !Number.isInteger(dy));
+      rig.wheelT = now;
+      const base = rig.wantY ?? scrollY, reach = innerHeight * .6;
+      // never queue more than ~half a screen ahead: when you stop, the page stops
+      const next = Math.max(scrollY - reach, Math.min(scrollY + reach, base + dy * (rig.pad ? .8 : .45)));
+      rig.scrollTo(next);
     };
     const onScroll = () => {
       const mid = innerHeight * .4; let idx = 0;
@@ -87,7 +116,7 @@ export default function App() {
     };
     const onKey = e => {
       wake();
-      if (isLocked() && BLOCK_KEYS.includes(e.key)) { e.preventDefault(); nudge(); return; }
+      if (isLocked() && BLOCK_KEYS.includes(e.key)) { e.preventDefault(); if (!e.repeat) tryScroll(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target, cur = sectionRef.current;
       if (t.matches?.('input,textarea,[contenteditable]')) return;
@@ -108,7 +137,7 @@ export default function App() {
       removeEventListener('keydown', onKey);
       removeEventListener('scroll', onScroll);
     };
-  }, [nudge, go, togglePower]);
+  }, [nudge, go, togglePower, tryScroll]);
 
   const onLive = useCallback((id, on) => setLive(l => ({ ...l, [id]: on })), []);
   const onSound = () => { S.init(); const on = !S.enabled; S.setEnabled(on); setSoundOn(on); if (on) S.click(); };

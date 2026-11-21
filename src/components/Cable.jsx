@@ -225,10 +225,13 @@ export default function Cable({ onLive, onPlugged }) {
       limit = !total || drawn >= total - 3 ? Infinity : Math.max(0, reachAtLen(drawn) - innerHeight * .74 + 70);
       if (rig.wantY === null) return;
       const max = de.scrollHeight - innerHeight;
+      // the wheel went quiet while the page was held at the wire: drop what's left, so the page
+      // stops where you stopped (and you get time to read) instead of creeping on behind the wire
+      if (rig.wantY > limit && performance.now() - rig.wheelT > 160) rig.wantY = Math.max(limit, rig.steerY);
       const goal = Math.min(rig.wantY, limit, max);
       const d = goal - rig.steerY;
       if (Math.abs(d) > .5) {
-        rig.steerY += rig.reduce ? d : d * Math.min(1, dt * .006);
+        rig.steerY += rig.reduce ? d : d * Math.min(1, dt * (rig.pad ? .016 : .006));
         setScroll(rig.steerY);
       } else if (goal >= Math.min(rig.wantY, max) - .5) rig.wantY = null; // arrived: hand scrolling back
     }
@@ -250,8 +253,9 @@ export default function Cable({ onLive, onPlugged }) {
       const target = targetLen();
       if (rig.reduce) drawn = target;
       else {
-        let stepL = (target - drawn) * Math.min(1, dt * .0026);
-        const cap = dt * (rig.touch ? 2.6 : .85); // px of cable per ms (phones: catch up with flicks)
+        const back = target < drawn; // scrolling up: reel the wire in quickly
+        let stepL = (target - drawn) * Math.min(1, dt * (back ? .012 : .0026));
+        const cap = dt * (back ? 9 : rig.touch ? 2.6 : .85); // px of cable per ms (phones: catch up with flicks)
         stepL = Math.max(-cap, Math.min(cap, stepL));
         drawn += stepL;
       }
