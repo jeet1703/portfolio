@@ -15,6 +15,17 @@ export const BOOT_LINES = [
 
 export const RAILS = [
   {
+    volt: 'PWR OK', rc: '#7ee07e', org: 'Synaptic',
+    role: 'Software Development Engineer',
+    when: ['August 2026 – present'],
+    points: [
+      'Working where AI tools meet investment data.',
+      'Building an MCP server that lets Claude use the platform, and creating artifacts straight from Claude.',
+      'Bringing investment income into holdings, so it sits alongside the rest of a position.',
+      'Making cap tables editable from the interface itself.',
+    ],
+  },
+  {
     volt: '+12V', rc: '#f5c400', org: 'Samsung Electro-Mechanics',
     role: 'Software Development Engineer Intern · Bengaluru',
     when: ['June 2025 – June 2026', '12 months'],
