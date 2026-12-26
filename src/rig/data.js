@@ -18,11 +18,17 @@ export const RAILS = [
     volt: 'PWR OK', rc: '#7ee07e', org: 'Synaptic',
     role: 'Software Development Engineer',
     when: ['August 2026 – present'],
+    meters: [
+      ['−87%', 'page load, 4.17 → 0.55 s'],
+      ['3M+', 'MCP calls / month'],
+      ['−68%', 'tokens with Code Mode'],
+      ['900M', 'rows in Postgres'],
+    ],
     points: [
-      'Working where AI tools meet investment data.',
-      'Building an MCP server that lets Claude use the platform, and creating artifacts straight from Claude.',
-      'Bringing investment income into holdings, so it sits alongside the rest of a position.',
-      'Making cap tables editable from the interface itself.',
+      'Helped cut page loads 87% (4.17 s to 0.55 s) and bulk queries from 150 to 33 in Portfolio IQ, Synaptic’s VC data platform on a 900M-row Postgres, and helped replace Sigma with an in-house BI engine.',
+      'Built and tested tools for Code Mode MCP, where Claude agents write TypeScript against 24 hardened tools in a sandbox, a design that cut tool turns 75% and tokens 68% across 3M+ calls a month.',
+      'Added investment income to portfolio holdings in Portfolio IQ, and tested the feature end to end.',
+      'Let VC users edit cap tables directly in Portfolio IQ by building cap table updates from the UI.',
     ],
   },
   {
@@ -36,12 +42,13 @@ export const RAILS = [
       ['10k+', 'employees on Model Store'],
     ],
     points: [
-      'Led the migration of 20+ microservices from Java 8 to 17 and Spring Boot 2 to 3, resolving dependency conflicts along the way.',
+      'Cut average response time 34% (35 ms to 23 ms) across 20+ microservices by leading their migration from Java 8 to 17 and Spring Boot 2 to 3 without breaking backward compatibility.',
       'Built backend services for a Model Store platform used by 10,000+ employees: a REST API gateway with rate limiting and concurrency control, model delivery from AWS S3, and deployment on Kubernetes.',
       'Designed the Oracle data models and Spring Boot REST services for an API key management system covering key generation, request tracking, usage logging and access control.',
-      'Integrated in-house systems through REST APIs and an async job queue (Kafka, RabbitMQ) with Redis caching, so request handling and processing scale separately.',
-      'Debugged production with OpenTelemetry, Prometheus and Grafana, and traced failures across 25 services after the migration back to deprecated libraries.',
-      'Split interdependent Jenkins and GitHub Actions pipelines across 5+ modules so each service ships on its own. Built an internal workflow tool tying together Jira and email.',
+      'Sustained 45,000+ inference requests/hour by decoupling request handling from model execution with a Kafka and RabbitMQ job queue and Redis caching.',
+      'Restored 25 microservices after a platform migration by tracing failures to deprecated libraries with OpenTelemetry, Prometheus and Grafana.',
+      'Cut deployment time 20× across 5+ modules by decoupling interdependent Jenkins and GitHub Actions pipelines so each service ships independently.',
+      'Caught regressions before each handoff with JUnit unit tests and Python Playwright end-to-end tests.',
     ],
   },
   {
@@ -106,7 +113,7 @@ export const PROJECTS = [
   {
     name: 'Chess Arena', kind: 'Live real-time multiplayer chess', tech: ['Node.js', 'Go', 'WebSockets', 'React', 'TypeScript'],
     points: [
-      'A live multiplayer game with server-side move validation, matchmaking and session management.',
+      'Sub-second move propagation in a live multiplayer game, with matchmaking and session lifecycle management from start to finish.',
       'The backend is written twice, once in Node.js and once in Go.',
       'Reconnects automatically after a dropped connection, validates on both client and server, and shows clear game-over states.',
     ],
@@ -137,7 +144,7 @@ export const PROJECTS = [
     name: 'WebVizion', kind: 'Real User Monitoring backend', tech: ['Java', 'Spring Boot', 'Microservices', 'Docker', 'REST'],
     points: [
       'A microservices backend that takes in performance metrics and client-side errors from real users through REST APIs.',
-      'Batching and asynchronous processing removed a performance bottleneck and cut network overhead by 80%.',
+      'Batching metrics and errors cut network overhead by 80%, and asynchronous processing gives near real-time analytics.',
       'Every service is containerized with Docker.',
     ],
     links: [['Live dashboard ↗', 'https://webvizion.netlify.app'], ['Demo app ↗', 'https://webvizion-demo.netlify.app'], ['GitHub ↗', 'https://github.com/jeet1703/webvision']],
@@ -166,5 +173,5 @@ export const POST_ROWS = [
   ['Postman API Fundamentals Student Expert', '2025  OK'],
   ['B.Tech CSE · Amity University · Merit Scholarship (top 3)', 'CGPA 8.92'],
   ['Language packs · Hindi, Punjabi, English, French', 'LOADED'],
-  ['Notice period', 'NONE · JOINS IMMEDIATELY', true],
+  ['Current post · Synaptic', 'PWR OK', true],
 ];

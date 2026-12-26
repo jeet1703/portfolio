@@ -46,13 +46,10 @@ export default function App() {
     S.init(); S.tone({ freq: 220, type: 'square', dur: .08, gain: .04 }); S.tone({ freq: 180, type: 'square', dur: .1, gain: .04, when: .1 });
   }, []);
 
-  // trying to scroll while locked: the first two attempts nudge, the third switches the rig on for you
-  const tries = useRef(0);
+  // trying to scroll while locked switches the rig on for you
   const tryScroll = useCallback(() => {
-    if (rig.powered) return;
-    if (++tries.current >= 3) { tries.current = 0; togglePower(); return; }
-    nudgeT.current = 0; nudge();
-  }, [nudge, togglePower]);
+    if (!rig.powered) togglePower();
+  }, [togglePower]);
 
   const go = useCallback(i => {
     i = Math.max(0, Math.min(SECTIONS.length - 1, i));
